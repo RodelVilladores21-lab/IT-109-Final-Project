@@ -30,7 +30,13 @@ async function handleLogin() {
         localStorage.setItem("token", response.data.token);
         localStorage.setItem("user", JSON.stringify(response.data.user));
 
-        router.push("/dashboard");
+        // CHECK ROLE BEFORE ROUTING
+        if (response.data.user.role === "admin") {
+            router.push("/dashboard");
+        } else {
+            alert("Login successful. You are an Applicant.");
+            router.push("/"); // Send applicants to the Home page
+        }
 
     } catch (error) {
         message.value =
@@ -53,13 +59,15 @@ async function handleGoogleLogin(response) {
         });
 
         localStorage.setItem("token", result.data.token);
+        localStorage.setItem("user", JSON.stringify(result.data.user));
 
-        localStorage.setItem(
-            "user",
-            JSON.stringify(result.data.user)
-        );
-
-        router.push("/dashboard");
+        // CHECK ROLE BEFORE ROUTING
+        if (result.data.user.role === "admin") {
+            router.push("/dashboard");
+        } else {
+            alert("Login successful. You are an Applicant.");
+            router.push("/"); // Send applicants to the Home page
+        }
 
     } catch (error) {
         message.value =

@@ -1,7 +1,7 @@
 
 <script setup>
 const applicationForm =
-  "https://docs.google.com/forms/d/e/1FAIpQLSftJBaKd2dClA-HluabW3mTrUH0heciU1u-0S41pvRF6ezmAA/viewform";
+ "https://forms.gle/kYATX5K4b1L5JtnH9";
 </script>
 
 <template>

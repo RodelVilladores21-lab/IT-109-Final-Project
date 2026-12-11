@@ -4,8 +4,8 @@
   "description": "Online Business Permit Processing and Issuance System",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js"
+    "start": "node init && node server.js",
+    "dev": "node init && nodemon server.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
